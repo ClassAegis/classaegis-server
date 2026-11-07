@@ -1,0 +1,14 @@
+# Java
+target/
+*.class
+
+# Node
+node_modules/
+dist/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+Thumbs.db
+.DS_Store

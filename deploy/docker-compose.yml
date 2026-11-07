@@ -1,0 +1,46 @@
+# OneClassMesh 内网服务端 本地/校内部署编排 v0.1
+# 用法:cd deploy && docker compose up -d
+# 密码为开发默认值;生产部署的密钥管理见 docs 仓 deploy-guide(M1)
+
+name: oneclassmesh
+
+services:
+  emqx:
+    image: emqx/emqx:5.8
+    container_name: ocm-emqx
+    ports:
+      - "1883:1883"     # MQTT TCP
+      - "8883:8883"     # MQTTS TLS (M1 启用)
+      - "8083:8083"     # MQTT over WebSocket
+      - "18083:18083"   # EMQX Dashboard (http://localhost:18083)
+    volumes:
+      - ./emqx/acl.conf:/opt/emqx/etc/acl.conf:ro
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.4
+    container_name: ocm-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: oneclassmesh
+      MYSQL_DATABASE: oneclassmesh
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-poneclassmesh"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: ocm-redis
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
