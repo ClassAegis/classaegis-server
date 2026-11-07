@@ -1,4 +1,4 @@
-# OneClassMesh 内网服务端(oneclassmesh-server)
+# OneClassMesh 内网服务端 · 雁阵集控(oneclassmesh-server)
 
 内网服务端 + Web 管理台 + 部署编排。规划与协议见总览仓 [oneclassmesh](https://github.com/oneclassmesh) / [oneclassmesh-docs](https://github.com/oneclassmesh/oneclassmesh-docs)。
 
