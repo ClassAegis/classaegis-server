@@ -24,3 +24,8 @@ cd web && npm i && npm run dev
 ```
 
 环境依赖:JDK 17+、Maven 3.9+、Docker、Node 20+。环境未就绪项见总览仓 PLAN.md §7 M0。
+
+
+## 许可证与社区规则
+
+本项目原创代码与文档采用 [AGPL-3.0-only](LICENSE)。第三方材料保留原许可。参见 [安全策略](SECURITY.md)、[贡献指南](CONTRIBUTING.md) 和 [行为准则](CODE_OF_CONDUCT.md)。
