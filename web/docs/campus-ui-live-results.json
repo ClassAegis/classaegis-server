@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-13T15:31:56.892Z",
+  "environment": "Actual packaged Java SP + MySQL 8.4 + Edge headless; isolated campus_console_test",
+  "checks": [
+    {
+      "name": "实际 JAR 静态页面登录与 API 鉴权",
+      "pass": true
+    },
+    {
+      "name": "创建通知模板并持久化",
+      "pass": true
+    },
+    {
+      "name": "通知响应丢失后跨刷新恢复原请求，不重复建任务",
+      "pass": true
+    },
+    {
+      "name": "设备事件写入后，页面显示人工确认并转义正文",
+      "pass": true
+    },
+    {
+      "name": "批量配置经服务端预览后提交",
+      "pass": true
+    },
+    {
+      "name": "设备实际状态上报与配置对账显示",
+      "pass": true
+    },
+    {
+      "name": "预览后版本冲突返回编辑，整批不被误提交",
+      "pass": true
+    },
+    {
+      "name": "真实诊断请求刷新后仍可查询",
+      "pass": true
+    },
+    {
+      "name": "模拟设备上传诊断后页面展示脱敏报告",
+      "pass": true
+    },
+    {
+      "name": "AUDITOR 页面权限与管理 API 隔离",
+      "pass": true
+    },
+    {
+      "name": "OPERATOR 页面权限与管理 API 隔离",
+      "pass": true
+    },
+    {
+      "name": "真实页面无 JavaScript 运行异常",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "设备能力通过隔离测试库设置，设备回执和诊断上传为测试请求模拟；未连接真实桌面或 EMQX"
+  ]
+}

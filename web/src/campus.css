@@ -1,0 +1,105 @@
+/* 第一批校园业务页面；沿用现有控制台的小图标、白色表面与蓝色主操作。 */
+.campus-page { min-width: 0; }
+.campus-page > .el-alert, .campus-dialog .el-alert, .campus-drawer .el-alert { margin-bottom: 16px; }
+.campus-actions, .campus-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.campus-actions .el-button + .el-button { margin-left: 0; }
+.campus-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 20px 0; background: #fff; border: 1px solid #e7ebf1; border-radius: 6px; }
+.campus-stats > div { padding: 20px 24px; position: relative; }
+.campus-stats > div + div::before { content: ''; position: absolute; top: 22px; bottom: 22px; left: 0; width: 1px; background: #edf0f5; }
+.campus-stats span { display: block; color: #788599; font-size: 12px; }
+.campus-stats strong { display: block; margin-top: 12px; color: #293a51; font-size: 27px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.campus-stats small { margin-left: 8px; color: #8b96a6; font-size: 12px; font-weight: 400; }
+.campus-panel { padding: 10px 20px 0; overflow: hidden; }
+.campus-panel .el-tabs__header { margin: 0 0 16px; }
+.campus-panel .el-tabs__nav-wrap::after { height: 1px; background: #edf0f5; }
+.campus-panel .el-tabs__item { height: 48px; font-size: 13px; }
+.campus-toolbar { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
+.campus-toolbar > .el-input { width: 260px; }
+.campus-filters .el-input { width: 240px; }
+.campus-filters .el-select { width: 160px; }
+.campus-muted { color: #8894a5; font-size: 12px; }
+.campus-warning, .campus-stats .campus-warning { color: #bd7d24; }
+.campus-danger, .campus-stats .campus-danger { color: #ce5656; }
+.campus-strong { color: #33465e; font-weight: 600; }
+.campus-cell { display: grid; gap: 4px; padding: 3px 0; }
+.campus-cell strong { font-weight: 500; color: #40526a; }
+.campus-cell small, .campus-subline { color: #929dab; font-size: 11px; line-height: 1.7; }
+.campus-subline { display: block; margin-top: 5px; }
+.campus-row-link { padding: 0; border: 0; text-align: left; color: #334b69; font-size: 13px; font-weight: 500; line-height: 1.6; background: none; cursor: pointer; overflow-wrap: anywhere; }
+.campus-row-link:hover { color: #3478ed; }
+.campus-pagination { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 18px 0; color: #8995a5; font-size: 12px; flex-wrap: wrap; }
+.campus-pagination > div { display: flex; align-items: center; gap: 10px; }
+.campus-pagination .el-button + .el-button { margin-left: 0; }
+.campus-hint { display: flex; gap: 6px; align-items: baseline; margin: 14px 0; color: #8b96a5; font-size: 12px; line-height: 1.8; }
+.campus-template-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: 24px; }
+.campus-template { min-width: 0; padding: 18px; border: 1px solid #e7ecf3; border-radius: 6px; }
+.campus-template-head { display: flex; align-items: center; gap: 8px; color: #53657d; font-size: 13px; }
+.campus-template-head .el-icon { color: #7f9ac1; font-size: 16px; }
+.campus-template-head small { margin-left: auto; color: #9aa6b5; font-weight: 400; }
+.campus-template h3 { margin: 20px 0 8px; font-size: 14px; font-weight: 500; }
+.campus-template p { display: -webkit-box; min-height: 42px; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #8793a4; font-size: 12px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.campus-template-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border-top: 1px solid #edf0f5; padding-top: 14px; margin-top: 18px; color: #95a0af; font-size: 11px; }
+.campus-dialog { max-width: calc(100vw - 24px); margin-top: 6vh; }
+.campus-dialog .el-dialog__body { max-height: 74vh; overflow-y: auto; }
+.campus-dialog .el-form-item__label { color: #53657b; font-size: 12px; }
+.campus-dialog .el-form-item { margin-bottom: 18px; }
+.campus-dialog .el-input-number { max-width: 100%; }
+.campus-dialog svg, .campus-drawer svg { width: 1em; height: 1em; }
+.campus-dialog .el-result__icon svg { width: 48px; height: 48px; }
+.campus-compose-grid, .campus-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.campus-form-row { gap: 14px; }
+.campus-dialog-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.campus-section-title { color: #465971; font-size: 13px; font-weight: 500; margin: 18px 0 14px; }
+.campus-compose-grid > div > .campus-section-title:first-child, .campus-compose-grid > form > .campus-section-title:first-child { margin-top: 0; }
+.campus-picker-search { display: flex; gap: 8px; margin-bottom: 8px; }
+.campus-selected { display: flex; flex-wrap: wrap; gap: 6px; max-height: 90px; overflow-y: auto; }
+.campus-device-picker .campus-pagination { padding: 12px 0; }
+.campus-device-picker .el-tag { max-width: 100%; }
+.campus-connection { display: inline-flex; align-items: center; gap: 6px; color: #8592a3; font-size: 12px; }
+.campus-connection i { width: 5px; height: 5px; border-radius: 50%; background: #b5bfcb; }
+.campus-connection i.online { background: #41b091; }
+.campus-note { padding: 15px 17px; background: #f6f8fb; border: 1px solid #ebeff5; border-radius: 5px; color: #8390a2; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+.campus-note strong { display: block; margin-top: 12px; color: #425773; font-size: 14px; }
+.campus-note p { margin: 8px 0 0; white-space: pre-wrap; }
+.campus-drawer .el-drawer__body { padding: 22px 24px; }
+.campus-detail-heading h2 { font-size: 19px; line-height: 1.6; font-weight: 500; color: #2c405b; margin: 12px 0 8px; overflow-wrap: anywhere; }
+.campus-detail-heading p { font-size: 12px; color: #909bab; margin: 0 0 20px; }
+.campus-message-body { padding: 20px; border: 1px solid #ebeff5; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.9; color: #52637a; }
+.campus-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 22px 0 14px; }
+.campus-section-heading h3 { margin: 0; color: #465971; font-size: 13px; font-weight: 500; }
+.campus-steps { display: flex; justify-content: center; align-items: center; gap: 22px; padding: 8px 0 24px; color: #a0aab7; font-size: 12px; }
+.campus-steps .active { color: #3478ed; font-weight: 600; }
+.campus-config-field { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+.campus-config-field .el-select { width: 150px; }
+.campus-quiet-editor { padding: 14px; margin-top: 10px; background: #f7f9fc; border: 1px solid #eaf0f7; border-radius: 5px; }
+.campus-time-row { display: flex; gap: 7px; align-items: center; margin-bottom: 10px; }
+.campus-time-row .el-select { min-width: 0; }
+.campus-preview-summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0 20px; color: #596b82; flex-wrap: wrap; }
+.campus-preview-summary strong { color: #3478ed; font-size: 24px; font-weight: 600; margin-right: 6px; }
+.campus-preview-summary span { color: #8995a6; font-size: 12px; }
+.campus-preview-list { display: grid; gap: 12px; }
+.campus-preview-device { border: 1px solid #e8edf4; border-radius: 5px; padding: 14px 18px; }
+.campus-preview-device .campus-section-heading { margin: 0 0 12px; }
+.campus-diff-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; text-align: left; color: #63738a; }
+.campus-diff-table th { background: #f7f9fc; color: #8b97a7; font-weight: 400; }
+.campus-diff-table td, .campus-diff-table th { border-bottom: 1px solid #edf0f5; padding: 11px 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.campus-diff-new { color: #3478ed; background: #f5f9ff; }
+.campus-success { text-align: center; color: #8290a3; }
+.campus-json, .campus-report { padding: 18px; margin: 0; background: #f6f8fb; border: 1px solid #e9edf4; border-radius: 5px; font-size: 12px; line-height: 1.9; font-family: Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; color: #586a83; }
+.campus-report { min-height: 300px; max-height: 65vh; overflow-y: auto; }
+.campus-diagnostic-intro { display: flex; justify-content: space-between; align-items: center; gap: 30px; background: #fff; border: 1px solid #e7ebf1; border-radius: 6px; padding: 22px 24px; margin: 20px 0; }
+.campus-diagnostic-intro h3 { font-size: 14px; font-weight: 500; margin: 0 0 10px; color: #3b506d; }
+.campus-diagnostic-intro p { max-width: 650px; color: #8a96a6; font-size: 12px; line-height: 1.9; margin: 0; }
+.campus-retention { flex-shrink: 0; display: grid; gap: 10px; font-size: 12px; color: #9aa4b3; }
+.campus-retention strong { color: #6e8098; font-weight: 500; margin-left: 10px; }
+.console-shell .sidebar { overflow-y: auto; }
+@media (max-width: 1200px) { .campus-template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .campus-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }.campus-stats > div { padding: 16px 18px; }.campus-stats > div:nth-child(3)::before { display: none; }
+  .campus-panel { padding: 5px 12px 0; }.campus-page .page-heading { align-items: flex-start; gap: 16px; flex-direction: column; }
+  .campus-compose-grid, .campus-template-grid, .campus-drawer .campus-form-row { grid-template-columns: 1fr; }.campus-compose-grid { gap: 18px; }
+  .campus-dialog { margin-top: 3vh; }.campus-dialog .el-dialog__body { max-height: 72vh; }.campus-drawer .el-drawer__body { padding: 18px 14px; }
+  .campus-dialog-footer { align-items: stretch; }.campus-dialog-footer > div { display: flex; flex-wrap: wrap; gap: 8px; }.campus-dialog-footer .el-button + .el-button { margin-left: 0; }
+  .campus-steps { gap: 10px; font-size: 11px; }.campus-diagnostic-intro { align-items: flex-start; flex-direction: column; gap: 18px; padding: 20px; }.campus-retention { display: flex; flex-wrap: wrap; gap: 20px; }
+  .campus-filters { width: 100%; }.campus-filters .el-input, .campus-filters .el-select { width: 100%; }.campus-toolbar > .el-input { width: 100%; }
+}

@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-13T15:44:08.363Z",
+  "mode": "demo; actual Edge headless browser",
+  "checks": [
+    {
+      "name": "通知深链接与示例记录",
+      "pass": true
+    },
+    {
+      "name": "逐设备回执区分执行成功与人工确认",
+      "pass": true
+    },
+    {
+      "name": "模板可编辑与复用，演示保存禁用",
+      "pass": true
+    },
+    {
+      "name": "配置列表与实测对账",
+      "pass": true
+    },
+    {
+      "name": "批量选择与空配置校验",
+      "pass": true
+    },
+    {
+      "name": "逐设备差异预览及演示禁止提交",
+      "pass": true
+    },
+    {
+      "name": "诊断报告纯文本搜索与下载",
+      "pass": true
+    },
+    {
+      "name": "持久化采集记录及未上传状态",
+      "pass": true
+    },
+    {
+      "name": "诊断能力过滤与只读采集",
+      "pass": true
+    },
+    {
+      "name": "诊断按设备筛选并清除",
+      "pass": true
+    },
+    {
+      "name": "390px notifications 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "390px configurations 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "390px diagnostics 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1024px notifications 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1024px configurations 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1024px diagnostics 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1440px notifications 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1440px configurations 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1440px diagnostics 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "390px 新建通知 表单不超出屏幕",
+      "pass": true
+    },
+    {
+      "name": "390px 批量配置 表单不超出屏幕",
+      "pass": true
+    },
+    {
+      "name": "390px 采集诊断 表单不超出屏幕",
+      "pass": true
+    },
+    {
+      "name": "演示模式没有发起业务 API 请求",
+      "pass": true
+    },
+    {
+      "name": "页面无 JavaScript 运行异常",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "只读演示；真实服务端写入验证单独记录"
+  ]
+}

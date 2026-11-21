@@ -1,0 +1,28 @@
+https:// {
+    tls /etc/caddy/tls/server.crt /etc/caddy/tls/server.key
+    @listeningUpload {
+        method POST
+        path /api/v1/ops/listening-audio
+    }
+    @resourceUpload {
+        method POST
+        path /api/v1/ops/resource-cache/files
+        header Content-Type application/octet-stream
+    }
+    @otherRequests not {
+        method POST
+        path /api/v1/ops/listening-audio /api/v1/ops/resource-cache/files
+    }
+    request_body @listeningUpload {
+        max_size 5MB
+    }
+    request_body @resourceUpload {
+        max_size 33554432
+    }
+    request_body @otherRequests {
+        max_size 1MB
+    }
+    @internal path /internal/* /actuator/*
+    respond @internal 404
+    reverse_proxy server:8080
+}

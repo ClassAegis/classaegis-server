@@ -1,0 +1,69 @@
+server:
+  port: ${SP_PORT:8080}
+  address: ${SP_BIND_ADDRESS:0.0.0.0}
+  error:
+    include-message: never
+spring:
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${SP_DB_URL:jdbc:mysql://localhost:3306/classaegis?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC}
+    username: ${SP_DB_USER:classaegis}
+    password: ${SP_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${SP_DB_POOL_SIZE:24}
+      minimum-idle: ${SP_DB_MIN_IDLE:2}
+  data:
+    redis:
+      host: ${SP_REDIS_HOST:localhost}
+      timeout: 500ms
+  jackson:
+    default-property-inclusion: always
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+  health:
+    redis:
+      enabled: false
+sp:
+  approvals:
+    reboot-threshold: ${SP_APPROVALS_REBOOT_THRESHOLD:10}
+  operations:
+    jobs-enabled: ${SP_OPERATIONS_JOBS_ENABLED:true}
+  storage:
+    backup-directory: ${SP_BACKUP_DIRECTORY:./data/backups}
+    backup-key-file: ${SP_BACKUP_KEY_FILE:}
+    max-backup-bytes: ${SP_BACKUP_MAX_BYTES:1073741824}
+  cache:
+    enabled: ${SP_CACHE_ENABLED:true}
+  dispatch:
+    enabled: ${SP_DISPATCH_ENABLED:true}
+    max-inflight: ${SP_DISPATCH_MAX_INFLIGHT:64}
+  school-code: ${SP_SCHOOL_CODE:demo}
+  school-name: ${SP_SCHOOL_NAME:课佑学校}
+  master-key-file: ${SP_MASTER_KEY_FILE:./secrets/master.key}
+  jwt-key-file: ${SP_JWT_KEY_FILE:./secrets/jwt.key}
+  broker-secret-file: ${SP_BROKER_SECRET_FILE:./secrets/broker.key}
+  mqtt:
+    enabled: ${SP_MQTT_ENABLED:true}
+    uri: ${SP_MQTT_URI:ssl://localhost:8883}
+    username: server
+    trust-store: ${SP_MQTT_TRUST_STORE:}
+    trust-store-password: ${SP_MQTT_TRUST_STORE_PASSWORD:}
+  cloud:
+    notifications:
+      enabled: ${SP_CLOUD_NOTIFICATIONS_ENABLED:true}
+    enabled: ${SP_CLOUD_ENABLED:false}
+    base-url: ${SP_CLOUD_BASE_URL:}
+    enrollment-code: ${SP_CLOUD_ENROLLMENT_CODE:}
+    poll-ms: 30000
+    poll-min-ms: 1000
+    poll-max-ms: 300000
+    heartbeat-ms: 30000
+    allow-http-for-tests: false

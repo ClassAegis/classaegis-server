@@ -1,0 +1,82 @@
+{
+  "verifiedAt": "2026-11-12T21:33:30.3652044+08:00",
+  "maven": "3.9.9",
+  "java": "17.0.20.1",
+  "mysql": "8.4.0",
+  "build": "SUCCESS",
+  "suites": [
+    {
+      "suite": "io.github.oneclassmesh.server.cloud.CloudClientTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "io.github.oneclassmesh.server.command.CommandProtocolTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "io.github.oneclassmesh.server.SecretsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "io.github.oneclassmesh.server.BrokerIntegrationIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "suite": "io.github.oneclassmesh.server.CampusIntegrationIT",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "jar": {
+    "file": "oneclassmesh-server-0.1.0-SNAPSHOT.jar",
+    "bytes": 49100561,
+    "sha256": "44CC78D7714193FA85FAA33EFA6B0E28D85B8275FBC1094CE508B59A1E0D2ABD"
+  },
+  "goSignatureContract": "PASS: six Java vectors verified by actual Go Core",
+  "mqttCoreSmoke": {
+    "device": "SP-REAL-CORE-3",
+    "targetStatus": "SUCCESS",
+    "receiptCount": 2,
+    "commandType": "DEVICE_INFO",
+    "receiptStatuses": [
+      "EXECUTING",
+      "SUCCESS"
+    ],
+    "spRestartedBeforeDelivery": true,
+    "transport": "NanoMQ loopback only; not EMQX ACL acceptance",
+    "taskId": "5296e824-3a6a-4284-9476-11dc9dae346a"
+  },
+  "httpPullSmoke": {
+    "transport": "HTTP pending pull with live MQTT receipt subscription; loopback NanoMQ",
+    "taskId": "dd787ffa-fe64-49b5-b083-730a5c1f1044",
+    "mqttDownHeldByTest": true,
+    "targetStatus": "SUCCESS",
+    "device": "SP-REAL-CORE-3",
+    "commandType": "DEVICE_INFO",
+    "receiptStatuses": [
+      "EXECUTING",
+      "SUCCESS"
+    ],
+    "pendingSeq": 4
+  },
+  "notExecuted": [
+    "real EMQX authentication/ACL/TLS",
+    "Docker Compose startup",
+    "real cloud integration",
+    "browser WebSocket UI integration"
+  ]
+}

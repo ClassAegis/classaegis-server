@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-11-13T22:25:29.4593304+08:00",
+  "database": "MySQL 8.4.0, isolated campus_operations_test, Flyway V1-V3",
+  "serverUnit": {
+    "suites": [
+      {
+        "suite": "io.github.oneclassmesh.server.campus.CampusPolicyTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "io.github.oneclassmesh.server.cloud.CloudClientTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "io.github.oneclassmesh.server.cloud.CloudDisabledTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "io.github.oneclassmesh.server.cloud.CloudNotificationsTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "io.github.oneclassmesh.server.command.CommandProtocolTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "io.github.oneclassmesh.server.device.MetricCacheTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "io.github.oneclassmesh.server.mqtt.MqttGatewayTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "io.github.oneclassmesh.server.SecretsTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failures": 0.0,
+    "tests": 17.0,
+    "errors": 0.0
+  },
+  "serverIntegration": {
+    "suite": "io.github.oneclassmesh.server.CampusOperationsIT",
+    "skipped": 0,
+    "tests": 32,
+    "failures": 0,
+    "errors": 0
+  },
+  "clientAll": {
+    "skipped": [
+      "TestRegistryInventoryIncludesBothViewsAndSkipsHidden",
+      "TestQosRegistryRoundtrip",
+      "TestRealWindowsMessageClose",
+      "TestRealWindowsAnnouncement",
+      "TestLiveCampusSP",
+      "TestSPJavaSignatureContract"
+    ],
+    "failed": 0,
+    "passed": 83
+  },
+  "additional": {
+    "liveCampusContract": "PASS (real Java HTTP/MySQL, Go Core/Ability; renderer/audio replaced; MQTT receipts passed to production Java handler)",
+    "windowsBuild": "PASS Core/Ability",
+    "linuxCompile": "PASS core and campus test binaries; not executed on Linux",
+    "goJavaSignatureContract": "PASS (separate actual Go verification)",
+    "goVet": "PASS"
+  },
+  "artifacts": [
+    {
+      "path": "E:\\ClassAegis\\classaegis-server\\server\\target\\oneclassmesh-server-0.1.0-SNAPSHOT.jar",
+      "bytes": 51072824,
+      "sha256": "9c08b35082a5c7eae657b5bbed691f7c4729b63862d7a59be7386468be4b86a8"
+    },
+    {
+      "path": "E:\\ClassAegis\\.tools\\campus-artifacts\\ability-windows-amd64.exe",
+      "bytes": 15031808,
+      "sha256": "c988d6728950d2bc71fab9d377999f25dbd7ba50934d144edfd3cf398f856b72"
+    },
+    {
+      "path": "E:\\ClassAegis\\.tools\\campus-artifacts\\campus-linux-amd64.test",
+      "bytes": 5404085,
+      "sha256": "ce61573abce6193ded6ff63297a067be2d1af9af2b1f72ec9d46883668d14802"
+    },
+    {
+      "path": "E:\\ClassAegis\\.tools\\campus-artifacts\\core-linux-amd64.test",
+      "bytes": 12892635,
+      "sha256": "1f61bd4832eb798df05c880b87210e621af289c25610fa14a21ee16d62a90e35"
+    },
+    {
+      "path": "E:\\ClassAegis\\.tools\\campus-artifacts\\core-windows-amd64.exe",
+      "bytes": 12355072,
+      "sha256": "18de46a40f43df52b228e78ea776ea4afbacf3b66ce28e20a66181fc1501bcfa"
+    }
+  ],
+  "logs": [
+    "E:/ClassAegis/.tools/campus-server-verify.log",
+    "E:/ClassAegis/.tools/campus-client-all.jsonl",
+    "E:/ClassAegis/.tools/campus-client-vet.log",
+    "E:/ClassAegis/.tools/campus-signature-contract.log",
+    "E:/ClassAegis/classaegis-server/server/target/campus-go-contract.log"
+  ],
+  "unverified": [
+    "Actual interactive Windows notification and human click",
+    "Actual audio hardware changes",
+    "Linux runtime deployment",
+    "Real EMQX for this batch",
+    "New management UI pages are not implemented in this batch"
+  ]
+}

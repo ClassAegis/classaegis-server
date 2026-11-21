@@ -1,0 +1,3 @@
+ALTER TABLE batch_approval
+ ADD COLUMN action VARCHAR(32) NOT NULL DEFAULT 'REBOOT',
+ ADD COLUMN parameters TEXT;

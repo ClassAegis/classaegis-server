@@ -1,0 +1,4 @@
+<script setup>
+defineProps({ asset:Object, fit:{ type:String,default:'contain' } })
+</script>
+<template><div class="information-media-preview" :key="asset?.id"><template v-if="asset"><img v-if="asset.kind==='image'" :src="asset.url" :alt="asset.name" :style="{ objectFit:fit }"/><audio v-else-if="asset.kind==='audio'" controls preload="metadata" :src="asset.url" :aria-label="asset.name"/><video v-else-if="asset.kind==='video'" controls preload="metadata" :src="asset.url" :aria-label="asset.name"/><div v-else class="information-url-preview"><strong>{{ asset.name }}</strong><p>{{ asset.url }}</p><a :href="asset.url" target="_blank" rel="noopener noreferrer">在新窗口查看网址 ↗</a><small>仅保存网址；尚未验证终端可访问性，不嵌入第三方页面。</small></div></template><span v-else class="information-muted">请选择素材预览</span></div></template>

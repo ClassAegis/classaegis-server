@@ -1,0 +1,501 @@
+{
+  "recordedAt": "2026-11-12T22:52:32.3757423+08:00",
+  "scope": "Windows loopback HTTP + NanoMQ + real MySQL 8.4; simulated DEVICE_INFO receipts; no production EMQX or WAN SLO claim",
+  "runtime": {
+    "java": "25.0.5+8",
+    "springBoot": "4.1.2",
+    "maven": "3.9.9",
+    "mybatisPlus": "3.5.18"
+  },
+  "reports": [
+    {
+      "seconds": 18.724,
+      "failures": 0,
+      "tests": 5,
+      "name": "io.github.oneclassmesh.server.cloud.CloudClientTest",
+      "skipped": 0,
+      "errors": 0
+    },
+    {
+      "seconds": 5.862,
+      "failures": 0,
+      "tests": 1,
+      "name": "io.github.oneclassmesh.server.cloud.CloudNotificationsTest",
+      "skipped": 0,
+      "errors": 0
+    },
+    {
+      "seconds": 0.059,
+      "failures": 0,
+      "tests": 3,
+      "name": "io.github.oneclassmesh.server.command.CommandProtocolTest",
+      "skipped": 0,
+      "errors": 0
+    },
+    {
+      "seconds": 0.542,
+      "failures": 0,
+      "tests": 1,
+      "name": "io.github.oneclassmesh.server.mqtt.MqttGatewayTest",
+      "skipped": 0,
+      "errors": 0
+    },
+    {
+      "seconds": 0.032,
+      "failures": 0,
+      "tests": 1,
+      "name": "io.github.oneclassmesh.server.SecretsTest",
+      "skipped": 0,
+      "errors": 0
+    },
+    {
+      "seconds": 0.011,
+      "failures": 0,
+      "tests": 1,
+      "name": "io.github.oneclassmesh.server.BrokerIntegrationIT",
+      "skipped": 1,
+      "errors": 0
+    },
+    {
+      "seconds": 28.802,
+      "failures": 0,
+      "tests": 19,
+      "name": "io.github.oneclassmesh.server.CampusIntegrationIT",
+      "skipped": 0,
+      "errors": 0
+    }
+  ],
+  "artifacts": {
+    "goVectors": {
+      "sha256": "162fdba9c4d7e553c86655cbb75f3ec4c9816d9ef24b81eb9bf1f8aed1059ba8",
+      "bytes": 2106,
+      "file": "go-vectors.json"
+    },
+    "performanceJar": {
+      "sha256": "bc19dfed2fcb2950e0c3b371d9caac8f33178bd82c710d91a97febeb19286c52",
+      "bytes": 50184673,
+      "file": "optimized-server.jar"
+    },
+    "baselineJar": {
+      "sha256": "44cc78d7714193fa85faa33efa6b0e28d85b8275fbc1094ce508b59a1e0d2abd",
+      "bytes": 49100561,
+      "file": "server.jar"
+    },
+    "finalJar": {
+      "sha256": "bc19dfed2fcb2950e0c3b371d9caac8f33178bd82c710d91a97febeb19286c52",
+      "bytes": 50184673,
+      "file": "oneclassmesh-server-0.1.0-SNAPSHOT.jar"
+    }
+  },
+  "scenarios": [
+    {
+      "before": {
+        "claimPersistedP50Ms": 1321,
+        "claimPersistedP95Ms": 2549,
+        "claimPersistedP99Ms": 2579,
+        "completed": 300,
+        "deliveryP50Ms": 1292,
+        "deliveryP95Ms": 2515,
+        "deliveryP99Ms": 2548,
+        "devices": 100,
+        "duplicates": 0,
+        "elapsedSeconds": 10.3889587,
+        "mqttConnections": 100,
+        "recordedAt": "2026-11-12T22:15:16+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 300
+      },
+      "devices": 100,
+      "after": {
+        "claimPersistedP50Ms": 1037,
+        "claimPersistedP95Ms": 8239,
+        "claimPersistedP99Ms": 8398,
+        "completed": 300,
+        "deliveryP50Ms": 998,
+        "deliveryP95Ms": 8223,
+        "deliveryP99Ms": 8386,
+        "devices": 100,
+        "duplicates": 0,
+        "elapsedSeconds": 14.2130436,
+        "mqttConnections": 100,
+        "recordedAt": "2026-11-12T22:47:04+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 300
+      }
+    },
+    {
+      "before": {
+        "claimPersistedP50Ms": 6264,
+        "claimPersistedP95Ms": 12317,
+        "claimPersistedP99Ms": 12470,
+        "completed": 1500,
+        "deliveryP50Ms": 6235,
+        "deliveryP95Ms": 12287,
+        "deliveryP99Ms": 12436,
+        "devices": 500,
+        "duplicates": 0,
+        "elapsedSeconds": 59.3827284,
+        "mqttConnections": 500,
+        "recordedAt": "2026-11-12T22:16:16+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 1500
+      },
+      "devices": 500,
+      "after": {
+        "claimPersistedP50Ms": 733,
+        "claimPersistedP95Ms": 1242,
+        "claimPersistedP99Ms": 1389,
+        "completed": 1500,
+        "deliveryP50Ms": 728,
+        "deliveryP95Ms": 1236,
+        "deliveryP99Ms": 1386,
+        "devices": 500,
+        "duplicates": 0,
+        "elapsedSeconds": 28.4383669,
+        "mqttConnections": 500,
+        "recordedAt": "2026-11-12T22:47:34+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 1500
+      }
+    },
+    {
+      "before": {
+        "claimPersistedP50Ms": 12553,
+        "claimPersistedP95Ms": 32714,
+        "claimPersistedP99Ms": 36349,
+        "completed": 3000,
+        "deliveryP50Ms": 12524,
+        "deliveryP95Ms": 32676,
+        "deliveryP99Ms": 36316,
+        "devices": 1000,
+        "duplicates": 0,
+        "elapsedSeconds": 114.1410327,
+        "mqttConnections": 1000,
+        "recordedAt": "2026-11-12T22:18:11+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 3000
+      },
+      "devices": 1000,
+      "after": {
+        "claimPersistedP50Ms": 1171,
+        "claimPersistedP95Ms": 2079,
+        "claimPersistedP99Ms": 2322,
+        "completed": 3000,
+        "deliveryP50Ms": 1169,
+        "deliveryP95Ms": 2074,
+        "deliveryP99Ms": 2318,
+        "devices": 1000,
+        "duplicates": 0,
+        "elapsedSeconds": 14.215501100000001,
+        "mqttConnections": 1000,
+        "recordedAt": "2026-11-12T22:47:49+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 3000
+      }
+    }
+  ],
+  "reconnect": {
+    "claimPersistedP50Ms": 1594,
+    "claimPersistedP95Ms": 2801,
+    "claimPersistedP99Ms": 3063,
+    "completed": 3000,
+    "connectConcurrency": 100,
+    "connectSetupMs": 275,
+    "deliveryP50Ms": 1590,
+    "deliveryP95Ms": 2797,
+    "deliveryP99Ms": 3059,
+    "devices": 1000,
+    "duplicates": 0,
+    "elapsedSeconds": 84.0466325,
+    "mqttConnections": 1000,
+    "reconnectBurst": true,
+    "recordedAt": "2026-11-12T22:51:25+08:00",
+    "rounds": 3,
+    "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+    "submitted": 3000
+  },
+  "core": {
+    "mqtt": {
+      "mqttAttempts": 1,
+      "recordedAt": "2026-11-12T22:42:10.038363+08:00",
+      "mode": "mqtt",
+      "taskId": "66973d22-1291-4cd0-a3d9-55fb7238e57a",
+      "receipts": [
+        "EXECUTING",
+        "SUCCESS"
+      ],
+      "status": "SUCCESS"
+    },
+    "ipcPorts": [
+      28017,
+      28018
+    ],
+    "overlay": "Only IPC port constants changed for isolated smoke binaries; installed services were preserved.",
+    "restartHttp": {
+      "mode": "restart-http",
+      "taskId": "57e041bb-9c2a-4501-b344-03dca2826d78",
+      "status": "SUCCESS",
+      "recordedAt": "2026-11-12T22:45:05.3598862+08:00",
+      "mqttAttempts": 0,
+      "receipts": [
+        "EXECUTING",
+        "SUCCESS"
+      ]
+    }
+  },
+  "diagnostics": [
+    {
+      "result": {
+        "claimPersistedP50Ms": 353,
+        "claimPersistedP95Ms": 543,
+        "claimPersistedP99Ms": 608,
+        "completed": 300,
+        "deliveryP50Ms": 276,
+        "deliveryP95Ms": 472,
+        "deliveryP99Ms": 591,
+        "devices": 100,
+        "duplicates": 240,
+        "elapsedSeconds": 2.8621743,
+        "mqttConnections": 100,
+        "recordedAt": "2026-11-12T22:19:43+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 300
+      },
+      "file": "diagnostic-duplicates-100.json"
+    },
+    {
+      "result": {
+        "claimPersistedP50Ms": 443,
+        "claimPersistedP95Ms": 725,
+        "claimPersistedP99Ms": 857,
+        "completed": 3000,
+        "deliveryP50Ms": 364,
+        "deliveryP95Ms": 672,
+        "deliveryP99Ms": 744,
+        "devices": 1000,
+        "duplicates": 2489,
+        "elapsedSeconds": 13.2040626,
+        "mqttConnections": 1000,
+        "recordedAt": "2026-11-12T22:20:06+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 3000
+      },
+      "file": "diagnostic-duplicates-1000.json"
+    },
+    {
+      "result": {
+        "claimPersistedP50Ms": 589,
+        "claimPersistedP95Ms": 1277,
+        "claimPersistedP99Ms": 1373,
+        "completed": 1500,
+        "deliveryP50Ms": 513,
+        "deliveryP95Ms": 1272,
+        "deliveryP99Ms": 1323,
+        "devices": 500,
+        "duplicates": 1097,
+        "elapsedSeconds": 7.7679478,
+        "mqttConnections": 500,
+        "recordedAt": "2026-11-12T22:19:51+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 1500
+      },
+      "file": "diagnostic-duplicates-500.json"
+    },
+    {
+      "result": {
+        "claimPersistedP50Ms": 345,
+        "claimPersistedP95Ms": 484,
+        "claimPersistedP99Ms": 508,
+        "completed": 300,
+        "deliveryP50Ms": 342,
+        "deliveryP95Ms": 479,
+        "deliveryP99Ms": 500,
+        "devices": 100,
+        "duplicates": 0,
+        "elapsedSeconds": 2.0619384,
+        "mqttConnections": 100,
+        "recordedAt": "2026-11-12T22:27:38+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 300
+      },
+      "file": "diagnostic-long-run-100.json"
+    },
+    {
+      "result": {
+        "claimPersistedP50Ms": 1425,
+        "claimPersistedP95Ms": 14312,
+        "claimPersistedP99Ms": 14510,
+        "completed": 3000,
+        "deliveryP50Ms": 1420,
+        "deliveryP95Ms": 14310,
+        "deliveryP99Ms": 14506,
+        "devices": 1000,
+        "duplicates": 0,
+        "elapsedSeconds": 28.5187317,
+        "mqttConnections": 1000,
+        "recordedAt": "2026-11-12T22:28:17+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 3000
+      },
+      "file": "diagnostic-long-run-1000.json"
+    },
+    {
+      "result": {
+        "claimPersistedP50Ms": 782,
+        "claimPersistedP95Ms": 1231,
+        "claimPersistedP99Ms": 1353,
+        "completed": 1500,
+        "deliveryP50Ms": 778,
+        "deliveryP95Ms": 1229,
+        "deliveryP99Ms": 1344,
+        "devices": 500,
+        "duplicates": 0,
+        "elapsedSeconds": 8.3020417,
+        "mqttConnections": 500,
+        "recordedAt": "2026-11-12T22:27:47+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 1500
+      },
+      "file": "diagnostic-long-run-500.json"
+    },
+    {
+      "result": {
+        "claimPersistedP50Ms": 505,
+        "claimPersistedP95Ms": 793,
+        "claimPersistedP99Ms": 896,
+        "completed": 300,
+        "deliveryP50Ms": 484,
+        "deliveryP95Ms": 740,
+        "deliveryP99Ms": 885,
+        "devices": 100,
+        "duplicates": 0,
+        "elapsedSeconds": 3.4125194,
+        "mqttConnections": 100,
+        "recordedAt": "2026-11-12T22:23:30+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 300
+      },
+      "file": "diagnostic-overlap-100.json"
+    },
+    {
+      "result": {
+        "claimPersistedP50Ms": 1349,
+        "claimPersistedP95Ms": 2095,
+        "claimPersistedP99Ms": 2498,
+        "completed": 3000,
+        "deliveryP50Ms": 1343,
+        "deliveryP95Ms": 2088,
+        "deliveryP99Ms": 2491,
+        "devices": 1000,
+        "duplicates": 0,
+        "elapsedSeconds": 34.6379841,
+        "mqttConnections": 1000,
+        "recordedAt": "2026-11-12T22:24:16+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 3000
+      },
+      "file": "diagnostic-overlap-1000.json"
+    },
+    {
+      "result": {
+        "claimPersistedP50Ms": 688,
+        "claimPersistedP95Ms": 1125,
+        "claimPersistedP99Ms": 1252,
+        "completed": 1500,
+        "deliveryP50Ms": 681,
+        "deliveryP95Ms": 1120,
+        "deliveryP99Ms": 1248,
+        "devices": 500,
+        "duplicates": 0,
+        "elapsedSeconds": 9.098938799999999,
+        "mqttConnections": 500,
+        "recordedAt": "2026-11-12T22:23:40+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 1500
+      },
+      "file": "diagnostic-overlap-500.json"
+    },
+    {
+      "result": {
+        "claimPersistedP50Ms": 409,
+        "claimPersistedP95Ms": 622,
+        "claimPersistedP99Ms": 652,
+        "completed": 300,
+        "deliveryP50Ms": 404,
+        "deliveryP95Ms": 616,
+        "deliveryP99Ms": 648,
+        "devices": 100,
+        "duplicates": 0,
+        "elapsedSeconds": 2.7957665,
+        "mqttConnections": 100,
+        "recordedAt": "2026-11-12T22:32:33+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 300
+      },
+      "file": "diagnostic-pre-cloud-client-100.json"
+    },
+    {
+      "result": {
+        "claimPersistedP50Ms": 1261,
+        "claimPersistedP95Ms": 2118,
+        "claimPersistedP99Ms": 2510,
+        "completed": 3000,
+        "deliveryP50Ms": 1257,
+        "deliveryP95Ms": 2111,
+        "deliveryP99Ms": 2470,
+        "devices": 1000,
+        "duplicates": 0,
+        "elapsedSeconds": 15.1334415,
+        "mqttConnections": 1000,
+        "recordedAt": "2026-11-12T22:33:12+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 3000
+      },
+      "file": "diagnostic-pre-cloud-client-1000.json"
+    },
+    {
+      "result": {
+        "claimPersistedP50Ms": 884,
+        "claimPersistedP95Ms": 10585,
+        "claimPersistedP99Ms": 13302,
+        "completed": 1500,
+        "deliveryP50Ms": 881,
+        "deliveryP95Ms": 10490,
+        "deliveryP99Ms": 13287,
+        "devices": 500,
+        "duplicates": 0,
+        "elapsedSeconds": 21.299568,
+        "mqttConnections": 500,
+        "recordedAt": "2026-11-12T22:32:56+08:00",
+        "rounds": 3,
+        "scope": "loopback HTTP + MQTT + MySQL; simulated safe command receipts; no real device actions; online state seeded as test fixture; one warmup excluded from percentiles",
+        "submitted": 1500
+      },
+      "file": "diagnostic-pre-cloud-client-500.json"
+    }
+  ],
+  "limitations": [
+    "One earlier comparison run failed with HTTP client 30 second timeout; retained in workspace diagnostic-client-timeout.log. Cause not fully isolated.",
+    "Long run tail latency varies; local disk and concurrent host work are uncontrolled.",
+    "Duplicate-delivery intermediate implementation was fixed and regression tested; diagnostic measurements are not final results.",
+    "Real EMQX auth/ACL/TLS, Docker image build, full compose startup and production cloud/WSS remain unverified.",
+    "Cloud disabled during local performance tests. Reconnect test uses NanoMQ and does not cover durable production broker sessions."
+  ]
+}

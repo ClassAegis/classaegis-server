@@ -1,0 +1,192 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/catalog",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/assets",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ops/extensions/assets",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/ops/extensions/assets/{id}",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/assets/{id}/content",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/assets/{id}/preview",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/recipients",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/policies",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ops/extensions/policies",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/ops/extensions/policies/{id}",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ops/extensions/policies/{id}/apply",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ops/extensions/actions",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/jobs",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/inventory",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/reports",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/analytics",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ops/extensions/risks/{id}/review",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/teachers",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ops/extensions/teachers",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/ops/extensions/teachers/{id}",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ops/extensions/teachers/sync",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ops/extensions/grants",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/ops/extensions/grants/{id}",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/ops/extensions/grants/{id}",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ops/extensions/grants/clear",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/me",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/ops/extensions/me",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/me/alerts",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ops/extensions/me/alerts/{id}/read",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ops/extensions/exit-requests",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ops/extensions/exit-requests/{id}/decision",
+    "source": "FeatureController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/device-channel/{sn}/extensions/reports",
+    "source": "FeatureDeviceController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/device-channel/{sn}/extensions/assets",
+    "source": "FeatureDeviceController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/device-channel/{sn}/extensions/assets/{id}/download",
+    "source": "FeatureDeviceController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/device-channel/{sn}/extensions/command-receipts",
+    "source": "FeatureDeviceController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/device-channel/{sn}/extensions/activation/{id}",
+    "source": "FeatureDeviceController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/device-channel/{sn}/extensions/exit-requests",
+    "source": "FeatureDeviceController.java"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/device-channel/{sn}/extensions/exit-requests/{id}/consume",
+    "source": "FeatureDeviceController.java"
+  }
+]

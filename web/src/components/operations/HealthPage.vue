@@ -1,0 +1,29 @@
+<script setup>
+import { computed, ref } from 'vue'
+import { Refresh } from '@element-plus/icons-vue'
+import { useOperations, stateLabel } from './useOperations.js'
+import { formatTimestamp } from '../../utils/datetime.js'
+const props = defineProps({ api: Function, demoMode: Boolean, canWrite: Boolean })
+const tab = ref('issues'), state = ref('OPEN'), issues = ref([]), scores = ref([]), total = ref(0), scoreTotal = ref(0), page = ref(1), scorePage = ref(1), detail = ref(null), detailOpen = ref(false)
+const { request, refresh, mutate, loading, busy, error, writable } = useOperations(props, async () => {
+  const [i, s] = await Promise.all([request(`/health/issues?state=${state.value}&offset=${(page.value - 1) * 20}&limit=20`), request(`/health/scores?offset=${(scorePage.value - 1) * 20}&limit=20`)])
+  issues.value = i.items; total.value = i.total; scores.value = s.items; scoreTotal.value = s.total
+})
+defineExpose({ refresh })
+const ruleLabel = code => ({ OFFLINE: '连接异常', LOW_DISK: '磁盘不足', LOW_MEMORY: '内存不足', COMMAND_FAILURES: '指令异常' }[code] || code)
+const unresolved = computed(() => issues.value.filter(row => row.state !== 'RESOLVED').length)
+async function scan() { await mutate(() => request('/health/scan', 'POST'), '已按最新心跳和回执重新评估') }
+async function show(row) { try { detail.value = await request(`/health/issues/${row.id}`); detailOpen.value = true } catch (e) { error.value = e.message } }
+async function acknowledge(row) { await mutate(() => request(`/health/issues/${row.id}/acknowledge`, 'POST'), '已确认，待指标恢复后自动关闭') }
+</script>
+
+<template>
+  <div class="ops-page"><header class="page-heading"><div><h1>健康度与异常中心</h1><p>从设备心跳、资源指标和指令结果定位需要处理的问题。</p></div><div class="ops-inline"><el-button :loading="loading" @click="refresh"><el-icon><Refresh /></el-icon>刷新</el-button><el-button type="primary" :disabled="!writable" :loading="busy" @click="scan">立即评估</el-button></div></header>
+    <el-alert v-if="demoMode" title="结构预览 · 登录后显示真实设备指标与持久化异常。" type="info" :closable="false" /><el-alert v-if="error" :title="error" type="error" :closable="false" />
+    <div class="ops-summary"><div><span>当前筛选异常</span><strong>{{ total }}</strong></div><div><span>本页未恢复</span><strong>{{ unresolved }}</strong></div><div><span>设备评估范围</span><strong>{{ scoreTotal }} 台</strong></div></div>
+    <el-tabs v-model="tab"><el-tab-pane label="异常处理" name="issues" /><el-tab-pane label="设备评分与规则" name="scores" /></el-tabs>
+    <section v-if="tab === 'issues'" class="ops-panel"><div class="ops-toolbar"><el-select v-model="state" aria-label="异常状态" @change="page = 1; refresh()"><el-option v-for="value in ['ALL','OPEN','ACKNOWLEDGED','RESOLVED']" :key="value" :label="value === 'ALL' ? '全部状态' : stateLabel(value)" :value="value" /></el-select><p>每分钟自动评估；人工确认不会把仍存在的故障标记为恢复。</p></div><el-table v-loading="loading" :data="issues" empty-text="暂无符合条件的异常"><el-table-column label="设备" min-width="170"><template #default="{ row }"><strong>{{ row.deviceName }}</strong><small class="ops-secondary">{{ row.sn }}</small></template></el-table-column><el-table-column label="异常" min-width="230"><template #default="{ row }">{{ ruleLabel(row.ruleCode) }}<small class="ops-secondary">{{ row.summary }}</small></template></el-table-column><el-table-column label="级别" width="90"><template #default="{ row }"><el-tag :type="row.severity === 'CRITICAL' ? 'danger' : 'warning'" size="small">{{ row.severity === 'CRITICAL' ? '严重' : '提醒' }}</el-tag></template></el-table-column><el-table-column label="状态" width="100"><template #default="{ row }">{{ stateLabel(row.state) }}</template></el-table-column><el-table-column label="最近发现" min-width="170"><template #default="{ row }">{{ formatTimestamp(row.lastSeenAt) }}</template></el-table-column><el-table-column label="操作" width="145"><template #default="{ row }"><el-button link type="primary" @click="show(row)">记录</el-button><el-button link :disabled="!writable || busy || row.state !== 'OPEN'" @click="acknowledge(row)">确认</el-button></template></el-table-column></el-table><el-pagination v-model:current-page="page" :page-size="20" :total="total" layout="total, prev, pager, next" @current-change="refresh" /></section>
+    <section v-else class="ops-panel"><el-alert title="评分是可用指标的规则分，不代表硬件诊断结论。离线或未采集的资源指标不会作为恢复依据。" type="info" :closable="false" /><p class="ops-help">初始100分：离线／心跳超过3分钟扣30；剩余磁盘&lt;2048MB扣25；剩余内存&lt;512MB扣15；近24小时失败或过期指令≥3条扣20。指标缺失时请结合采集状态判断。</p><el-table :data="scores" empty-text="暂无设备"><el-table-column label="设备" min-width="170"><template #default="{ row }"><strong>{{ row.name }}</strong><small class="ops-secondary">{{ row.sn }}</small></template></el-table-column><el-table-column label="规则分" width="110"><template #default="{ row }"><span class="ops-score" :class="{ low: row.score < 80 }">{{ row.score }}</span></template></el-table-column><el-table-column label="评估依据" min-width="250"><template #default="{ row }"><span>{{ row.findings.map(f => ruleLabel(f.code)).join('、') || '已有指标未触发规则' }}</span><small class="ops-secondary">{{ row.resourceMetricsAvailable ? '有资源指标；仅心跳有效时参与评分' : '尚未采集资源指标' }}</small></template></el-table-column><el-table-column label="最近心跳" min-width="170"><template #default="{ row }">{{ formatTimestamp(row.lastSeenAt) }}</template></el-table-column></el-table><el-pagination v-model:current-page="scorePage" :page-size="20" :total="scoreTotal" layout="total, prev, pager, next" @current-change="refresh" /></section>
+    <el-dialog v-model="detailOpen" title="异常处理记录" width="600px"><template v-if="detail"><p>{{ detail.issue.summary }}</p><p class="ops-help">首次发现 {{ formatTimestamp(detail.issue.openedAt) }} · 最近发现 {{ formatTimestamp(detail.issue.lastSeenAt) }}</p><el-timeline><el-timeline-item v-for="event in detail.events" :key="event.id" :timestamp="formatTimestamp(event.createdAt)">{{ stateLabel(event.state) }} · {{ event.actor }}</el-timeline-item></el-timeline></template></el-dialog>
+  </div>
+</template>

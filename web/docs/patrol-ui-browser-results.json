@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-14T02:03:59.765Z",
+  "browser": "actual Edge headless",
+  "checks": [
+    {
+      "name": "五个巡视页签，默认九画面且计划不混入列表",
+      "pass": true
+    },
+    {
+      "name": "并发二十画面、清晰度标签和分页",
+      "pass": true
+    },
+    {
+      "name": "分组、搜索与空结果",
+      "pass": true
+    },
+    {
+      "name": "轮巡自动翻页并可停止",
+      "pass": true
+    },
+    {
+      "name": "教室多视角切换与监听模拟",
+      "pass": true
+    },
+    {
+      "name": "备注、跑马灯消息和教学评价进入记录",
+      "pass": true
+    },
+    {
+      "name": "截图下载为标明示意的SVG",
+      "pass": true
+    },
+    {
+      "name": "录制、喊话、锁屏与鼠标模拟",
+      "pass": true
+    },
+    {
+      "name": "离线教室操作禁止",
+      "pass": true
+    },
+    {
+      "name": "记录筛选、详情和批量导出",
+      "pass": true
+    },
+    {
+      "name": "巡视日志包含进入、操作与结束轨迹",
+      "pass": true
+    },
+    {
+      "name": "点播科目、授课人和下节课联动",
+      "pass": true
+    },
+    {
+      "name": "水印编辑、预览和应用",
+      "pass": true
+    },
+    {
+      "name": "摄像头表单校验与教室关联",
+      "pass": true
+    },
+    {
+      "name": "巡视计划校验、创建、编辑、启停与切页保留",
+      "pass": true
+    },
+    {
+      "name": "390px 设备巡视 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "390px 点播巡视 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "390px 巡视记录 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "390px 巡视日志 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "390px 自动巡视计划 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "390px 教室弹窗与视角操作不超出屏幕",
+      "pass": true
+    },
+    {
+      "name": "1024px 设备巡视 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1024px 点播巡视 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1024px 巡视记录 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1024px 巡视日志 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1024px 自动巡视计划 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1024px 教室弹窗与视角操作不超出屏幕",
+      "pass": true
+    },
+    {
+      "name": "1440px 设备巡视 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1440px 点播巡视 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1440px 巡视记录 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1440px 巡视日志 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1440px 自动巡视计划 无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1440px 教室弹窗与视角操作不超出屏幕",
+      "pass": true
+    },
+    {
+      "name": "演示没有请求业务API",
+      "pass": true
+    },
+    {
+      "name": "浏览器没有JavaScript异常",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "仅前端交互演示；未验证真实媒体、设备控制或计划调度"
+  ]
+}

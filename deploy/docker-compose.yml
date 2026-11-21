@@ -1,46 +1,91 @@
-# OneClassMesh 内网服务端 本地/校内部署编排 v0.1
-# 用法:cd deploy && docker compose up -d
-# 密码为开发默认值;生产部署的密钥管理见 docs 仓 deploy-guide(M1)
-
-name: oneclassmesh
-
+name: classaegis
 services:
-  emqx:
-    image: emqx/emqx:5.8
-    container_name: ocm-emqx
-    ports:
-      - "1883:1883"     # MQTT TCP
-      - "8883:8883"     # MQTTS TLS (M1 启用)
-      - "8083:8083"     # MQTT over WebSocket
-      - "18083:18083"   # EMQX Dashboard (http://localhost:18083)
-    volumes:
-      - ./emqx/acl.conf:/opt/emqx/etc/acl.conf:ro
-    restart: unless-stopped
-
   mysql:
     image: mysql:8.4
-    container_name: ocm-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: oneclassmesh
-      MYSQL_DATABASE: oneclassmesh
-    command:
-      - --character-set-server=utf8mb4
-      - --collation-server=utf8mb4_0900_ai_ci
-    ports:
-      - "3306:3306"
-    volumes:
-      - mysql-data:/var/lib/mysql
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?initialize deployment first}
+      MYSQL_DATABASE: classaegis
+      MYSQL_USER: classaegis
+      MYSQL_PASSWORD: ${SP_DB_PASSWORD:?initialize deployment first}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    volumes: ["mysql-data:/var/lib/mysql"]
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-poneclassmesh"]
-      interval: 10s
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h localhost --silent"]
+      interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 30
     restart: unless-stopped
-
   redis:
     image: redis:7-alpine
-    container_name: ocm-redis
+    profiles: [cache]
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
     restart: unless-stopped
-
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    mem_limit: ${SP_CONTAINER_MEMORY:-1g}
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SP_RUNTIME_PROFILE:-lean}
+      JAVA_TOOL_OPTIONS: ${SP_JAVA_TOOL_OPTIONS:--Xms64m -Xmx512m -XX:MaxDirectMemorySize=96m -XX:ReservedCodeCacheSize=96m}
+      SP_DB_URL: jdbc:mysql://mysql:3306/classaegis?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC
+      SP_DB_USER: classaegis
+      SP_DB_PASSWORD: ${SP_DB_PASSWORD:?initialize deployment first}
+      SP_REDIS_HOST: redis
+      SP_SCHOOL_CODE: ${SP_SCHOOL_CODE:?initialize deployment first}
+      SP_MQTT_URI: ssl://emqx:8883
+      SP_MQTT_TRUST_STORE: /app/secrets/mqtt-trust.p12
+      SP_MQTT_TRUST_STORE_PASSWORD: ${SP_TRUST_STORE_PASSWORD:?initialize deployment first}
+      SP_CLOUD_ENABLED: ${SP_CLOUD_ENABLED:-false}
+      SP_CLOUD_BASE_URL: ${SP_CLOUD_BASE_URL:-}
+      SP_CLOUD_ENROLLMENT_CODE: ${SP_CLOUD_ENROLLMENT_CODE:-}
+      SP_BACKUP_DIRECTORY: /app/backups
+      SP_BACKUP_KEY_FILE: /app/backup-secrets/backup.key
+    volumes:
+      - ./secrets/master.key:/app/secrets/master.key:ro
+      - ./secrets/jwt.key:/app/secrets/jwt.key:ro
+      - ./secrets/broker.key:/app/secrets/broker.key:ro
+      - ./secrets/mqtt-trust.p12:/app/secrets/mqtt-trust.p12:ro
+      - ./secrets/admin-initial.password:/app/secrets/admin-initial.password:ro
+      - ./backup-secrets/backup.key:/app/backup-secrets/backup.key:ro
+      - backup-data:/app/backups
+    depends_on:
+      mysql: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "4", "http://127.0.0.1:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+  emqx:
+    image: emqx/emqx:5.8
+    ports: ["8883:8883", "127.0.0.1:18083:18083"]
+    environment:
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: ${SP_EMQX_DASHBOARD_PASSWORD:?initialize deployment first}
+    volumes:
+      - ./secrets/emqx.conf:/opt/emqx/etc/emqx.conf:ro
+      - ./secrets/tls:/opt/emqx/etc/sp-certs:ro
+      - emqx-data:/opt/emqx/data
+    depends_on:
+      server: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "/opt/emqx/bin/emqx", "ctl", "status"]
+      interval: 15s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+  https:
+    image: caddy:2.10
+    ports: ["443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./secrets/tls:/etc/caddy/tls:ro
+    depends_on:
+      server: {condition: service_healthy}
+    restart: unless-stopped
 volumes:
   mysql-data:
+  emqx-data:
+  backup-data:

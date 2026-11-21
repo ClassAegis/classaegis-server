@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-11-13T23:45:19.6222105+08:00",
+  "frontendUnitPassed": 8,
+  "serverUnitPassed": 17,
+  "mysqlIntegrationPassed": 33,
+  "demoBrowserPassed": 24,
+  "liveBrowserPassed": 12,
+  "staticIndexMatchesDist": true,
+  "jar": "E:\\ClassAegis\\classaegis-server\\server\\target\\oneclassmesh-server-0.1.0-SNAPSHOT.jar",
+  "sha256": "FC4B94D49AB9261214F70A36C07BAD1C7A0F5B921E395A3EC1E979E34CDD26D3",
+  "unverified": [
+    "真实 Windows 弹窗与音频",
+    "本批 EMQX 联调",
+    "Linux 实机运行"
+  ]
+}

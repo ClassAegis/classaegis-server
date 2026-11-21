@@ -1,0 +1,208 @@
+{
+  "recordedAt": "2026-11-12T23:16:57.2490882+08:00",
+  "scope": "Windows native and real MySQL; Git Bash is not Linux; no Linux/systemd/Docker or full-stack resource acceptance",
+  "reports": [
+    {
+      "failures": 0,
+      "name": "io.github.oneclassmesh.server.cloud.CloudClientTest",
+      "skipped": 0,
+      "tests": 5,
+      "errors": 0
+    },
+    {
+      "failures": 0,
+      "name": "io.github.oneclassmesh.server.cloud.CloudDisabledTest",
+      "skipped": 0,
+      "tests": 1,
+      "errors": 0
+    },
+    {
+      "failures": 0,
+      "name": "io.github.oneclassmesh.server.cloud.CloudNotificationsTest",
+      "skipped": 0,
+      "tests": 1,
+      "errors": 0
+    },
+    {
+      "failures": 0,
+      "name": "io.github.oneclassmesh.server.command.CommandProtocolTest",
+      "skipped": 0,
+      "tests": 3,
+      "errors": 0
+    },
+    {
+      "failures": 0,
+      "name": "io.github.oneclassmesh.server.device.MetricCacheTest",
+      "skipped": 0,
+      "tests": 1,
+      "errors": 0
+    },
+    {
+      "failures": 0,
+      "name": "io.github.oneclassmesh.server.mqtt.MqttGatewayTest",
+      "skipped": 0,
+      "tests": 1,
+      "errors": 0
+    },
+    {
+      "failures": 0,
+      "name": "io.github.oneclassmesh.server.SecretsTest",
+      "skipped": 0,
+      "tests": 1,
+      "errors": 0
+    },
+    {
+      "failures": 0,
+      "name": "io.github.oneclassmesh.server.BrokerIntegrationIT",
+      "skipped": 1,
+      "tests": 1,
+      "errors": 0
+    },
+    {
+      "failures": 0,
+      "name": "io.github.oneclassmesh.server.CampusIntegrationIT",
+      "skipped": 0,
+      "tests": 20,
+      "errors": 0
+    }
+  ],
+  "artifacts": {
+    "checksums": {
+      "bytes": 747,
+      "sha256": "5bc39e32ab0954ec54527ff7eae1b676c7d49a54ecd107dd187d423f443d6348",
+      "file": "SHA256SUMS"
+    },
+    "jar": {
+      "bytes": 50185725,
+      "sha256": "5b41f1f4135f05e8973f5c8a58323f08717897a546b3631dbd6dd92322e97a23",
+      "file": "server.jar"
+    },
+    "runtimeZip": {
+      "bytes": 45085293,
+      "sha256": "1d7dd7e9aaa52947c712204535cba7a8424aabdea785a820c226d8da62517b4d",
+      "file": "runtime.zip"
+    }
+  },
+  "runtime": {
+    "recordedAt": "2026-11-12T23:11:08.8889513+08:00",
+    "scope": "Windows x64, native Windows PowerShell 5.1 launcher, Java 25, lean profile, real MySQL; MQTT and cloud disabled, no Redis; idle observation after small HTTP smoke; not Linux or full-stack memory",
+    "health": "UP",
+    "adminLogin": "passed",
+    "activation": "passed",
+    "commandTaskId": "07725edc-a9b9-4566-8636-b4e1607da726",
+    "httpPending": "passed",
+    "auditQuery": "passed",
+    "cloudStatusQuery": "passed",
+    "jvm": {
+      "codeCacheMaxMiB": 96,
+      "heapMaxMiB": 512,
+      "directMaxMiB": 96
+    },
+    "idle": {
+      "durationMs": 30213,
+      "cpuMilliseconds": 390.625,
+      "oneCoreCpuPercent": 1.29,
+      "workingSetMinMiB": 254.23,
+      "workingSetMaxMiB": 265.6,
+      "privateMaxMiB": 331.2,
+      "samples": [
+        {
+          "elapsedMs": 2017,
+          "workingSetBytes": 278499328,
+          "privateBytes": 347291648,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 4036,
+          "workingSetBytes": 266579968,
+          "privateBytes": 322154496,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 6047,
+          "workingSetBytes": 273096704,
+          "privateBytes": 329814016,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 8066,
+          "workingSetBytes": 276422656,
+          "privateBytes": 333635584,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 10075,
+          "workingSetBytes": 272896000,
+          "privateBytes": 328667136,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 12082,
+          "workingSetBytes": 275517440,
+          "privateBytes": 331194368,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 14090,
+          "workingSetBytes": 267771904,
+          "privateBytes": 323350528,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 16099,
+          "workingSetBytes": 267784192,
+          "privateBytes": 323395584,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 18117,
+          "workingSetBytes": 267784192,
+          "privateBytes": 323485696,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 20131,
+          "workingSetBytes": 267784192,
+          "privateBytes": 323485696,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 22148,
+          "workingSetBytes": 267816960,
+          "privateBytes": 323887104,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 24166,
+          "workingSetBytes": 267816960,
+          "privateBytes": 323887104,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 26182,
+          "workingSetBytes": 271245312,
+          "privateBytes": 327344128,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 28193,
+          "workingSetBytes": 271245312,
+          "privateBytes": 327344128,
+          "threads": 71
+        },
+        {
+          "elapsedMs": 30205,
+          "workingSetBytes": 271089664,
+          "privateBytes": 327131136,
+          "threads": 69
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Real EMQX test skipped without Docker.",
+    "Linux/systemd, Linux container startup, GitHub Actions and Linux resource footprint unverified.",
+    "Idle sample has MQTT and cloud disabled and excludes MySQL/Broker memory; no production footprint or throughput promise.",
+    "Earlier communication benchmarks used the previous JAR, not this lean deployment artifact."
+  ]
+}

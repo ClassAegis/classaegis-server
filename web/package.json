@@ -1,0 +1,26 @@
+{
+  "name": "classaegis-campus-console",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ClassAegis 校园 SP 管理台",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "element-plus": "^2.14.8",
+    "exceljs": "4.4.0",
+    "fflate": "0.8.2",
+    "qrcode": "1.5.4",
+    "vue": "^3.5.45"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "vite": "^5.4.21"
+  },
+  "license": "AGPL-3.0-only"
+}

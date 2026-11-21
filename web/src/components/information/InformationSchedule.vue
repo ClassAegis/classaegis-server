@@ -1,0 +1,5 @@
+<script setup>
+import { weekdays } from '../../utils/timetable.js'
+defineProps({ value:Object, disabled:Boolean })
+</script>
+<template><div class="information-form-grid"><el-form-item label="生效日期"><el-date-picker v-model="value.startDate" type="date" value-format="YYYY-MM-DD" aria-label="生效日期" :disabled="disabled"/></el-form-item><el-form-item label="截止日期"><el-date-picker v-model="value.endDate" type="date" value-format="YYYY-MM-DD" aria-label="截止日期" :disabled="disabled"/></el-form-item><el-form-item label="开始时间"><el-time-select v-model="value.start" start="00:00" end="23:55" step="00:05" aria-label="开始时间" :disabled="disabled"/></el-form-item><el-form-item label="结束时间"><el-time-select v-model="value.end" start="00:00" end="23:55" step="00:05" aria-label="结束时间" :disabled="disabled"/></el-form-item></div><el-form-item label="执行日"><el-checkbox-group v-model="value.days" :disabled="disabled"><el-checkbox v-for="(day,i) in weekdays" :key="day" :value="i+1">{{ day }}</el-checkbox></el-checkbox-group></el-form-item></template>

@@ -1,0 +1,20 @@
+<script setup>
+import { inject, onActivated, reactive, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { normalize } from '../../utils/campus.js'
+import SmartTargets from './SmartTargets.vue'
+const ctx=inject('smart-console'), rows=ref([]), runs=ref([]), loading=ref(false), open=ref(false), form=reactive({name:'',enabled:false,deviceIds:[],idleMinutes:20,delayMinutes:5,requireNoLesson:true,respectCalendar:true,message:'即将锁定教室设备，请保存文件。'})
+async function refresh(){loading.value=true;try{rows.value=await ctx.api('/api/v1/ops/automation/rules');runs.value=normalize(await ctx.api('/api/v1/ops/automation/runs?limit=50')).items||[]}catch(e){ElMessage.error(e.message)}finally{loading.value=false}}
+function edit(row){Object.assign(form,row?{id:row.id,revision:row.revision,name:row.name,enabled:row.enabled,...row.definition}:{id:null,revision:0,name:'',enabled:false,deviceIds:[],idleMinutes:20,delayMinutes:5,requireNoLesson:true,respectCalendar:true,message:'即将锁定教室设备，请保存文件。'});open.value=true}
+function canCancel(row) { return ["REMINDING", "WAITING"].includes(row.state) }
+async function cancel(row) {
+  try { await ElMessageBox.confirm('取消后，本次流程将停止。', '取消自动锁屏') } catch { return }
+  try {
+    await ctx.api('/api/v1/ops/automation/runs/'+row.id+'/cancel',{method:'POST'})
+    await refresh()
+  } catch (error) { ElMessage.error(error.message) }
+}
+async function save(){try{const body={...form,revision:form.revision};await ctx.api('/api/v1/ops/automation/rules'+(form.id?'/'+form.id:''),{method:form.id?'PUT':'POST',body:JSON.stringify(body)});open.value=false;ElMessage.success('自动化规则已保存');await refresh()}catch(e){ElMessage.error(e.message)}}
+onActivated(refresh)
+</script>
+<template><div class="smart-stack"><section class="fx-panel"><div class="fx-section-title"><h3>条件自动化</h3><el-button type="primary" :disabled="!ctx.editable" @click="edit()">新建规则</el-button></div><el-table v-loading="loading" :data="rows"><el-table-column prop="name" label="规则"/><el-table-column label="状态"><template #default="{row}">{{row.enabled?'启用':'停用'}}</template></el-table-column><el-table-column label="条件"><template #default="{row}">空闲 {{row.definition.idleMinutes}} 分钟 · {{row.definition.deviceIds.length}} 台设备</template></el-table-column><el-table-column label="操作"><template #default="{row}"><el-button link :disabled="!ctx.editable" @click="edit(row)">编辑</el-button></template></el-table-column></el-table></section><section class="fx-panel"><div class="fx-section-title"><h3>执行记录</h3><el-button @click="refresh">刷新</el-button></div><el-table :data="runs" empty-text="暂无执行记录"><el-table-column prop="ruleName" label="规则"/><el-table-column prop="deviceName" label="设备"/><el-table-column prop="state" label="状态"/><el-table-column prop="reason" label="原因"/><el-table-column prop="actionStatus" label="指令回执"/><el-table-column label="操作"><template #default="{row}"><el-button v-if="ctx.editable &amp;&amp; canCancel(row)" link type="danger" @click="cancel(row)">取消</el-button></template></el-table-column></el-table></section><el-dialog v-model="open" title="条件自动化规则"><el-form label-position="top"><el-form-item label="名称"><el-input v-model="form.name"/></el-form-item><el-form-item label="设备"><SmartTargets v-model="form.deviceIds"/></el-form-item><div class="fx-form-grid"><el-form-item label="空闲分钟"><el-input-number v-model="form.idleMinutes" :min="5" :max="240"/></el-form-item><el-form-item label="提醒等待分钟"><el-input-number v-model="form.delayMinutes" :min="1" :max="60"/></el-form-item></div><el-form-item label="保护授课"><el-switch v-model="form.requireNoLesson"/></el-form-item><el-form-item label="遵循校历"><el-switch v-model="form.respectCalendar"/></el-form-item><el-form-item label="提醒内容"><el-input v-model="form.message"/></el-form-item><el-form-item label="启用"><el-switch v-model="form.enabled"/></el-form-item></el-form><template #footer><el-button @click="open=false">取消</el-button><el-button type="primary" @click="save">保存</el-button></template></el-dialog></div></template>

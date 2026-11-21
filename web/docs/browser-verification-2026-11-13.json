@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-13",
+  "environment": "本机 Vite + Chromium 浏览器，demo=1；正常入口仅检查未登录页面",
+  "checks": [
+    {
+      "name": "点击曲线显示数值",
+      "pass": true
+    },
+    {
+      "name": "图例隐藏数据系列",
+      "pass": true
+    },
+    {
+      "name": "软件折线图切换",
+      "pass": true
+    },
+    {
+      "name": "软件策略开关演示",
+      "pass": true
+    },
+    {
+      "name": "教学时段设置保存",
+      "pass": true
+    },
+    {
+      "name": "网站禁访演示",
+      "pass": true
+    },
+    {
+      "name": "校内运行页签",
+      "pass": true
+    },
+    {
+      "name": "离线摘要跳转并过滤样本",
+      "pass": true
+    },
+    {
+      "name": "巡视按年级筛选",
+      "pass": true
+    },
+    {
+      "name": "巡视搜索并打开画面预览",
+      "pass": true
+    },
+    {
+      "name": "巡视离线状态过滤",
+      "pass": true
+    },
+    {
+      "name": "巡视两列布局",
+      "pass": true
+    },
+    {
+      "name": "摄像头未接入提示",
+      "pass": true
+    },
+    {
+      "name": "手机导航展开",
+      "pass": true
+    },
+    {
+      "name": "手机导航遮罩关闭",
+      "pass": true
+    },
+    {
+      "name": "390px总览无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "手机教学时段弹窗可用",
+      "pass": true
+    },
+    {
+      "name": "1440px总览无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "1024px总览无页面横向溢出",
+      "pass": true
+    },
+    {
+      "name": "网站禁访及解除双向切换",
+      "pass": true
+    },
+    {
+      "name": "正常入口展示登录表单",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "未验证真实设备、实时媒体和分析采集后端",
+    "响应式检查尺寸：390×844、1024×768、1440×900",
+    "未做正式无障碍审计或全浏览器兼容性测试"
+  ]
+}

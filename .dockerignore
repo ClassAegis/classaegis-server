@@ -1,0 +1,17 @@
+**
+!web/
+!web/package.json
+!web/package-lock.json
+!web/index.html
+!web/vite.config.js
+!web/public/
+!web/public/**
+!web/src/
+!web/src/**
+!server/
+!server/.mvn/
+!server/.mvn/**
+!server/mvnw
+!server/pom.xml
+!server/src/
+!server/src/**

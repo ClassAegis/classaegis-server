@@ -1,0 +1,13 @@
+<script setup>
+defineOptions({ inheritAttrs: false })
+import { computed, ref } from 'vue'
+import { ElMessage } from 'element-plus'
+import TeachingNotice from './TeachingNotice.vue'
+import PatrolPlans from '../patrol/PatrolPlans.vue'
+const props = defineProps({ workspace: Object, session: Object, settings: Object, rooms: Array, demoMode: Boolean, canWrite: Boolean })
+const emit = defineEmits(['open-settings','open-records'])
+const tab = ref('plans'), draft = ref({ ...props.workspace.runtime })
+const writable = computed(() => props.demoMode && props.canWrite)
+function save() { if (!writable.value) return; if (!Number.isInteger(draft.value.concurrency) || draft.value.concurrency < 1 || draft.value.concurrency > 16 || !Number.isInteger(draft.value.timeout) || draft.value.timeout < 10 || draft.value.timeout > 600) return ElMessage.warning('并发数或超时无效'); Object.assign(props.workspace.runtime,draft.value); ElMessage.success('已保存执行策略草稿，未启动后台调度') }
+</script>
+<template><div class="teaching-page"><div class="page-heading"><div><h1>自动巡视</h1><p>统一维护巡视计划、执行条件与恢复策略。</p></div><el-button @click="emit('open-settings','edge')">边缘服务设置</el-button></div><TeachingNotice :demo-mode="demoMode" text="计划支持手动模拟执行与结果追溯。后台定时录制、磁盘保存和服务重启恢复尚未接入。"/><nav class="page-tabbar"><button :class="{ active:tab === 'plans' }" @click="tab = 'plans'">计划与执行</button><button :class="{ active:tab === 'policy' }" @click="tab = 'policy'">执行策略</button></nav><PatrolPlans v-if="tab === 'plans'" :demo-mode="demoMode" :can-write="canWrite" :rooms="rooms" :session="session" :settings="settings" @open-settings="emit('open-settings',$event)" @open-records="emit('open-records',$event)"/><section v-else class="teaching-panel teaching-policy-panel"><h2>执行与恢复策略</h2><el-form label-position="top" :disabled="!writable" @submit.prevent="save"><el-form-item label="设备离线"><el-select v-model="draft.offline"><el-option value="skip" label="记录跳过，不记为设备执行失败"/></el-select></el-form-item><el-form-item label="服务重启后的漏跑时段"><el-select v-model="draft.recovery"><el-option value="skip-expired" label="跳过已过期时段，继续未结束时段（草稿）"/><el-option value="next-window" label="全部等待下一巡视时段（草稿）"/></el-select></el-form-item><div class="teaching-form-grid"><el-form-item label="最大并发教室"><el-input-number v-model="draft.concurrency" :min="1" :max="16"/></el-form-item><el-form-item label="连接超时（秒）"><el-input-number v-model="draft.timeout" :min="10" :max="600"/></el-form-item></div><p class="teaching-footnote">这些设置只保存为会话草稿，当前手动模拟仍按教室在线、摄像头检测和存储条件检查，不演示后台并发或重启恢复。</p><el-button type="primary" :disabled="!writable" @click="save">保存策略草稿</el-button></el-form></section></div></template>

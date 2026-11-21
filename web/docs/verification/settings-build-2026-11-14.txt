@@ -1,0 +1,28 @@
+
+> classaegis-campus-console@0.1.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 1636 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.45 kB │ gzip:   0.32 kB
+dist/assets/index-MUYl21p0.css                  465.93 kB │ gzip:  68.03 kB
+dist/assets/DraftNotice-BAd-UHqA.js               0.34 kB │ gzip:   0.45 kB
+dist/assets/useOperations-BCYRi0GP.js             1.87 kB │ gzip:   1.30 kB
+dist/assets/HealthPage-UcMq-5ml.js                6.20 kB │ gzip:   3.14 kB
+dist/assets/StoragePage-Crw9Zzny.js               7.26 kB │ gzip:   3.82 kB
+dist/assets/EnergyPolicyPage-Dch7kOGn.js          7.93 kB │ gzip:   3.45 kB
+dist/assets/SchedulesPage-_uXP7VmB.js            10.94 kB │ gzip:   4.78 kB
+dist/assets/AssetsPage-DJ5Og9Nw.js               11.19 kB │ gzip:   4.50 kB
+dist/assets/BellsCountdownPage-DVCqC-Wc.js       11.65 kB │ gzip:   4.68 kB
+dist/assets/ResourceFlowPage-DRReQRXz.js         18.02 kB │ gzip:   6.97 kB
+dist/assets/TimetableConsolePage-BWsj2I2V.js     18.60 kB │ gzip:   6.74 kB
+dist/assets/index-BIxZMZBQ.js                 1,303.38 kB │ gzip: 429.47 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.09s

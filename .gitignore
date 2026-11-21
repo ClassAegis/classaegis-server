@@ -5,6 +5,7 @@ target/
 # Node
 node_modules/
 dist/
+.npm-cache/
 
 # IDE / OS
 .idea/
@@ -12,3 +13,15 @@ dist/
 .vscode/
 Thumbs.db
 .DS_Store
+
+# 部署密钥、临时联调数据
+secrets/
+.env
+*.log
+data/backups/
+*.caeb
+backup-secrets/
+/deploy/server.jar
+/deploy/.install.lock
+/deploy/.install-build/
+/server/logs/

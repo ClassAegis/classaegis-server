@@ -1,0 +1,28 @@
+# 两个平台共用的小规格配置；仅移除可选 Redis 快照缓存，业务能力保持一致。
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration
+      - org.springframework.boot.data.redis.autoconfigure.DataRedisReactiveAutoConfiguration
+      - org.springframework.boot.data.redis.autoconfigure.DataRedisRepositoriesAutoConfiguration
+  datasource:
+    hikari:
+      maximum-pool-size: ${SP_DB_POOL_SIZE:8}
+      minimum-idle: ${SP_DB_MIN_IDLE:1}
+  data:
+    redis:
+      repositories:
+        enabled: false
+sp:
+  cache:
+    enabled: false
+  dispatch:
+    max-inflight: ${SP_DISPATCH_MAX_INFLIGHT:16}
+logging:
+  file:
+    name: ${SP_LOG_DIR:./logs}/server.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 7
+      total-size-cap: 100MB

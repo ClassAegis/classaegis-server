@@ -1,0 +1,37 @@
+node.cookie = "__NODE_COOKIE__"
+listeners.tcp.default.enable = false
+listeners.ws.default.enable = false
+listeners.ssl.default {
+  bind = "0.0.0.0:8883"
+  ssl_options {
+    certfile = "/opt/emqx/etc/sp-certs/server.crt"
+    keyfile = "/opt/emqx/etc/sp-certs/server.key"
+    cacertfile = "/opt/emqx/etc/sp-certs/ca.crt"
+    versions = ["tlsv1.3", "tlsv1.2"]
+  }
+}
+authentication = [{
+  mechanism = password_based
+  backend = http
+  method = post
+  url = "http://server:8080/internal/mqtt/authenticate"
+  headers { "content-type" = "application/json", "X-Sp-Broker-Key" = "__BROKER_KEY__" }
+  body { username = "${username}", password = "${password}" }
+  connect_timeout = "3s"
+  request_timeout = "5s"
+  pool_size = 4
+}]
+authorization {
+  no_match = deny
+  deny_action = disconnect
+  cache.enable = false
+  sources = [{
+    type = http
+    enable = true
+    method = post
+    url = "http://server:8080/internal/mqtt/authorize"
+    headers { "content-type" = "application/json", "X-Sp-Broker-Key" = "__BROKER_KEY__" }
+    body { username = "${username}", topic = "${topic}", action = "${action}" }
+    request_timeout = "5s"
+  }]
+}
